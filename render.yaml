@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: trekko-backend
+    runtime: docker
+    plan: free
+    region: singapore
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: FIREBASE_PROJECT_ID
+        value: trekko-8fa88
+      - key: FIREBASE_CREDENTIALS_B64
+        sync: false
+      - key: ALLOWED_ORIGINS
+        value: "*"
+      - key: GPS_MAX_ACCURACY_M
+        value: "50"
+      - key: GPS_MAX_JUMP_M
+        value: "150"
+      - key: GPS_MAX_SPEED_MPS
+        value: "8"
+      - key: GPS_FIX_MAX_AGE_SECONDS
+        value: "120"
+      - key: DEFAULT_GEOFENCE_RADIUS_M
+        value: "50"

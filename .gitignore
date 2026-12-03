@@ -1,0 +1,21 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
+
+# Secrets (never commit)
+backend/.env
+backend/serviceAccountKey.json
+**/key.properties
+*.jks
+*.keystore
+
+# Archives
+*.zip
+
+# Flutter/Dart (also covered by app/.gitignore)
+app/.dart_tool/
+app/build/
+app/.flutter-plugins-dependencies
